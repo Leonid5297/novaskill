@@ -79,9 +79,16 @@ input[type=range]{width:100%;accent-color:var(--pink);height:44px}
 .step{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;background:var(--well);border-radius:12px;padding:14px;margin-top:10px}.step .pill{text-align:center}
 #answer p{margin-top:12px;max-width:75ch}
 aside{padding-top:8px;display:grid;gap:26px;align-content:start;grid-template-columns:minmax(0,1fr)}aside h2{font-size:16px;margin-bottom:12px}
+.response-context{display:grid;align-content:start;gap:26px}
 .msg{display:flex;gap:12px;align-items:center;margin-bottom:12px;font-size:.875rem}.msg span{color:var(--mute)}.msg b{display:block;font-weight:500;color:#fff}
 .ring{flex:none;width:46px;height:46px;border-radius:50%;background:radial-gradient(var(--shell) 58%,transparent 60%),conic-gradient(var(--c,var(--pink)) calc(var(--p)*1%),#333 0)}
-.box{background:var(--lilac);color:#181424;border-radius:14px;padding:16px}.box b{font-size:22px}
+.box{background:var(--lilac);color:#181424;border-radius:14px;padding:16px}.box span{display:block}.box b{font-size:22px}
+.well>aside{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;margin:0;padding:0}
+.well>aside>div{background:var(--card);border-radius:14px;padding:16px}
+.well .response-context{gap:14px}
+.well .response-context .box{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:10px 12px;border-radius:10px}
+.well .msg:last-child{margin-bottom:0}
+.well .ring{--ring-track:var(--card)}
 dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;font-size:.875rem}dt{color:var(--mute)}dd{text-align:right}
 [hidden]{display:none!important}
 nav{height:calc(100vh - 32px);height:calc(100svh - 32px);justify-content:center}.logo{position:absolute;top:8px}
@@ -103,7 +110,7 @@ h3{font-size:16px;font-weight:500;letter-spacing:-.015em;margin:22px 0 8px}
 .fr i,.fr em{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);border-radius:10px;width:0;transition:width .8s cubic-bezier(.2,.8,.2,1),background-color .4s}
 .fr i{background:var(--c)}.fr em{border:1px dashed #777}.in .fr i{width:var(--w)}.in .fr em{width:var(--g)}.fr>b{font-size:19px;text-align:right}
 @property --q{syntax:"<number>";inherits:false;initial-value:0}
-.ring{background:radial-gradient(var(--shell) 58%,transparent 60%),conic-gradient(var(--c,var(--pink)) calc(var(--q)*1%),#333 0);transition:--q 1.4s ease}.in .ring{--q:var(--p)}
+.ring{background:radial-gradient(var(--ring-track,var(--shell)) 58%,transparent 60%),conic-gradient(var(--c,var(--pink)) calc(var(--q)*1%),#333 0);transition:--q 1.4s ease}.in .ring{--q:var(--p)}
 .js .card.in,.js aside>div.in{animation:appear .5s ease-out}
 @keyframes appear{from{opacity:.82}}
 .cta{transition:transform .3s,box-shadow .3s}
@@ -118,7 +125,7 @@ h3{font-size:16px;font-weight:500;letter-spacing:-.015em;margin:22px 0 8px}
 .tabs button{transition:color .3s,border-color .3s}
 #answer:not([hidden])>*{animation:up .6s both}#answer>:nth-child(2){animation-delay:.12s}#answer>:nth-child(3){animation-delay:.24s}#answer>:nth-child(4){animation-delay:.36s}#answer>:nth-child(n+5){animation-delay:.48s}
 @keyframes up{from{opacity:0;transform:translateY(14px)}}
-@media(max-width:1100px){nav{grid-row:1/span 2}.app{grid-template-columns:72px minmax(0,1fr)}aside{grid-column:2;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:20px}}
+@media(max-width:1100px){nav{grid-row:1/span 2}.app{grid-template-columns:72px minmax(0,1fr)}.app>aside{grid-column:2;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:20px}}
 @media(max-width:700px),(max-height:460px),(orientation:landscape) and (max-width:980px) and (pointer:coarse){
 :root{--safe-top:env(safe-area-inset-top,0px);--safe-right:env(safe-area-inset-right,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px);--dock-label-size:clamp(.65rem,2.8vw,.75rem);--dock-space:calc(max(76px,46px + 2.4 * var(--dock-label-size)) + var(--safe-bottom));scroll-padding-bottom:var(--dock-space)}
 body{padding:0 0 76px;padding:var(--safe-top) var(--safe-right) var(--dock-space) var(--safe-left)}
@@ -134,6 +141,7 @@ aside{margin-top:12px}
 header{padding-inline:8px}
 .well{padding:8px;gap:10px;border-radius:18px}.card{padding:14px}.kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(7.5rem,calc(50% - 6px))),1fr))}.step{grid-template-columns:1fr;gap:8px}.step .pill{justify-self:start}aside{padding:8px}.cta{width:100%}
 .staff-calculation{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(7rem,calc(50% - 4px))),1fr));gap:8px}.staff-calculation>div:first-child{grid-column:1/-1}}
+@media(max-width:620px){.well>aside{grid-template-columns:minmax(0,1fr);gap:10px}.well>aside>div{padding:14px}}
 @media(max-width:520px){
 .pairs{grid-template-columns:minmax(0,1fr);gap:16px;--bar-unit:1.08px}.vbars{height:154px}.vbars i{width:min(84%,80px)}
 .tabs{gap:4px 8px}.tabs button{font-size:.875rem;padding-inline:6px}
@@ -229,12 +237,13 @@ header{padding-inline:8px}
 <p class="note">После расширения на обычную неделю потребуется <b id="sum"></b>.</p></div></section>
 <p class="note">Все цифры условные, из тестового задания.</p>
 </div></main>
-<aside>
-<div class="box">Медиана первого касания<br><b>8 ч 40 мин</b></div>
+<aside aria-label="Скорость обработки и текущая команда">
+<div class="response-context">
+<div class="box"><span>Медиана первого касания</span><b>8 ч 40 мин</b></div>
 <div><h2>Скорость обработки</h2>
 <div class="msg"><i class="ring" style="--p:6"></i><span><b>6%</b>получают ответ за 15 минут</span></div>
 <div class="msg"><i class="ring" style="--p:34;--c:var(--lilac)"></i><span><b>34%</b>получают ответ за 3 рабочих часа</span></div>
-<div class="msg"><i class="ring" style="--p:65;--c:var(--peach)"></i><span><b>65%</b>сообщений сначала видит только автоматика, человек позже или никогда</span></div></div>
+<div class="msg"><i class="ring" style="--p:65;--c:var(--peach)"></i><span><b>65%</b>сообщений сначала видит только автоматика, человек позже или никогда</span></div></div></div>
 <div><h2>Подрядчик сейчас</h2><dl><dt>Менеджеров в штате</dt><dd>12</dd><dt>В смене в среднем</dt><dd>9,2</dd><dt>Попыток звонка в день*</dt><dd>96</dd><dt>Сообщений в день*</dt><dd>118</dd><dt>Телефон с гудками*</dt><dd>128 мин</dd><dt>Активность*</dt><dd>6,2 ч</dd></dl><small>* на одного менеджера</small></div>
 </aside></div>
 <script>
@@ -408,6 +417,15 @@ tabs('#months',setMonth);document.querySelectorAll('.vbars button').forEach(b=>b
 const recommendation = $('#answer');
 const recommendationToggle = $('#show2');
 const decision = $('#decision');
+const app = $('.app');
+const caseContext = $('aside');
+const inlineContext = matchMedia('(max-width: 1100px), (max-height: 460px)');
+function placeCaseContext() {
+  const parent = inlineContext.matches ? decision.parentElement : app;
+  if (caseContext.parentElement !== parent) {
+    parent.insertBefore(caseContext, inlineContext.matches ? decision : null);
+  }
+}
 function setRecommendation(expanded) {
   recommendation.hidden = !expanded;
   recommendationToggle.setAttribute('aria-expanded', String(expanded));
@@ -423,6 +441,7 @@ $('#chart-norm').textContent = `Норма на менеджера — ${HOURS_P
 $('#shift-formula').textContent =
   `${DAILY_WORK_HOURS} ч ÷ ${HOURS_PER_MANAGER} ч на менеджера ≈ ${num(DAILY_WORK_HOURS / HOURS_PER_MANAGER)}`;
 $('#shift-minimum').textContent = MIN_MANAGERS_PER_SHIFT;
+placeCaseContext();
 draw3();setMonth(2);setFunnel(0);team();shifts(0);
 const links=[...document.querySelectorAll('nav a')];
 const navDot = $('#dot');
@@ -465,6 +484,7 @@ function scheduleSpy() {
 }
 let chartWidth = teamChart.clientWidth;
 function updateViewport() {
+  placeCaseContext();
   const width = teamChart.clientWidth;
   if (width !== chartWidth) {
     chartWidth = width;
