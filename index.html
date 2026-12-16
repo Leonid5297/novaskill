@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1e1e1e">
+<meta name="format-detection" content="telephone=no">
+<title>NovaSkill: свой отдел продаж?</title>
+<link rel="preload" href="https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggOxSuXd.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Aeonik;src:local("Aeonik Regular"),local("Aeonik-Regular"),local("Aeonik Pro Regular"),local("AeonikPro-Regular");font-style:normal;font-weight:400}
+@font-face{font-family:Aeonik;src:local("Aeonik Medium"),local("Aeonik-Medium"),local("Aeonik Pro Medium"),local("AeonikPro-Medium");font-style:normal;font-weight:500}
+@font-face{font-family:Aeonik;src:local("Aeonik Bold"),local("Aeonik-Bold"),local("Aeonik Pro Bold"),local("AeonikPro-Bold");font-style:normal;font-weight:700}
+@font-face{
+  font-family:Manrope;
+  font-style:normal;
+  font-weight:400 700;
+  font-display:optional;
+  src:url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggOxSuXd.woff2") format("woff2");
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face{
+  font-family:Manrope;
+  font-style:normal;
+  font-weight:400 700;
+  font-display:optional;
+  src:url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+:root{--font:Aeonik,Manrope,system-ui,sans-serif;--shell:#1e1e1e;--well:#101010;--card:#1b1b1b;--line:#2e2e2e;--text:#fff;--mute:#aeaeae;--pink:#ffc4f6;--lilac:#9192d6;--peach:#ffbf9b;--green:#9fe0b0;--red:#ff9a9a;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0a0a0a;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:#0a0a0a;color:var(--text);font:400 1rem/1.55 var(--font);padding:16px}
+.skip-link{position:fixed;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:10;padding:10px 14px;border-radius:10px;background:var(--pink);color:#1c0c1a;transform:translateY(calc(-100% - max(24px,env(safe-area-inset-top))))}
+.skip-link:focus{transform:none}
+.app{--column-gap:20px;max-width:1360px;margin:auto;background:var(--shell);border-radius:24px;display:grid;grid-template-columns:88px minmax(0,1fr) 270px;column-gap:var(--column-gap);padding:20px 20px 20px 0}
+nav{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;align-items:center;gap:14px;margin-inline-end:calc(-1 * var(--column-gap))}
+.logo{font-weight:700;font-size:11px;text-align:center;margin-bottom:48px}.logo b{display:block;font-size:30px;color:var(--pink);line-height:1.1}
+nav a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#777;text-decoration:none}
+nav a.on{background:var(--pink);color:#111}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:6px 0 18px}
+header>div{flex:1 1 420px;min-width:0}
+h1{font-size:clamp(1.75rem,2.85vw,2.5rem);line-height:1.08;font-weight:500;letter-spacing:-.025em;text-wrap:balance}header p{color:var(--mute);line-height:1.4;margin-top:8px;max-width:72ch}header p span{white-space:nowrap}
+h2{font-size:clamp(1.25rem,1.67vw,1.5rem);line-height:1.2;font-weight:500;letter-spacing:-.035em}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.cta{background:var(--pink);color:#1c0c1a;font-weight:500;padding:12px 22px;border-radius:99px}
+.well{background:var(--well);border-radius:24px;padding:18px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+section{scroll-margin-top:16px}
+.card{background:var(--card);border-radius:14px;padding:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{padding:16px}.kpi i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c,var(--pink));color:#161616;font-style:normal;font-weight:700;margin-bottom:10px}
+.kpi b{display:block;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:700;line-height:1.2;letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap}.kpi span,small,.note{color:var(--mute);font-size:.875rem}.kpi span{display:block}
+.head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.tabs{display:flex;gap:4px 12px;flex-wrap:wrap}.tabs button{color:var(--mute);font-weight:500;min-width:44px;min-height:44px;padding:4px 8px;border-bottom:2px solid transparent}.tabs button[aria-pressed=true]{color:var(--text);border-color:var(--lilac)}
+.chart svg{display:block;width:100%;overflow:visible}.chart text{fill:var(--mute);font:.8125rem var(--font)}.chart text.v{fill:#fff;font-weight:700}
+#c3{cursor:ew-resize;touch-action:pan-y;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
+.chart-handle{cursor:grab}
+#c3:active,#c3:active .chart-handle{cursor:grabbing}
+.draw path.l{stroke-dasharray:1;animation:draw 1.3s ease both}@keyframes draw{from{stroke-dashoffset:1}}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin:6px 0}.legend span::before{content:"● ";color:var(--lilac)}.legend .p::before{color:var(--pink)}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0;text-align:center}.cols b{display:block;font-size:20px}
+input[type=range]{width:100%;accent-color:var(--pink);height:44px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pill{--c:var(--lilac);color:var(--c);background:var(--well);background:color-mix(in srgb,var(--c) 12%,var(--well));border-radius:99px;padding:7px 18px;white-space:nowrap}
+.chart-norm{display:flex;align-items:center;gap:8px}
+.chart-norm::before{content:"";width:20px;border-top:1px dashed var(--pink)}
+.shift-calculation{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:12px;padding:14px;background:var(--well);border:1px solid var(--line);border-radius:12px}
+.shift-formula{margin-top:4px;font-size:16px;font-weight:500;font-variant-numeric:tabular-nums}
+.shift-minimum{display:flex;align-items:center;gap:8px;color:var(--lilac)}
+.shift-minimum b{font-size:24px;line-height:1}
+.staff-calculation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 8px}
+.staff-calculation>div{display:grid;align-content:start;gap:6px;overflow-wrap:anywhere;background:var(--well);border:1px solid var(--line);border-radius:12px;padding:14px}
+.staff-calculation .staff-with-reserve{background:color-mix(in srgb,var(--pink) 8%,var(--well));border-color:color-mix(in srgb,var(--pink) 28%,var(--line))}
+.staff-result{display:flex;align-items:baseline;gap:6px;color:var(--mute);font-size:13px}
+.staff-result b{font-size:30px;line-height:1.15;color:var(--text);font-variant-numeric:tabular-nums}
+.staff-with-reserve .staff-result b{color:var(--pink)}
+.staff-calculation .note{color:#c4c4c4;font-size:14px}
+.staff-conditions{display:grid;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.staff-conditions b{color:var(--text)}
+.step{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;background:var(--well);border-radius:12px;padding:14px;margin-top:10px}.step .pill{text-align:center}
+#answer p{margin-top:12px;max-width:75ch}
+aside{padding-top:8px;display:grid;gap:26px;align-content:start;grid-template-columns:minmax(0,1fr)}aside h2{font-size:16px;margin-bottom:12px}
+.msg{display:flex;gap:12px;align-items:center;margin-bottom:12px;font-size:.875rem}.msg span{color:var(--mute)}.msg b{display:block;font-weight:500;color:#fff}
+.ring{flex:none;width:46px;height:46px;border-radius:50%;background:radial-gradient(var(--shell) 58%,transparent 60%),conic-gradient(var(--c,var(--pink)) calc(var(--p)*1%),#333 0)}
+.box{background:var(--lilac);color:#181424;border-radius:14px;padding:16px}.box b{font-size:22px}
+dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;font-size:.875rem}dt{color:var(--mute)}dd{text-align:right}
+[hidden]{display:none!important}
+nav{height:calc(100vh - 32px);height:calc(100svh - 32px);justify-content:center}.logo{position:absolute;top:8px}
+nav a{position:relative;transition:color .3s,transform .3s}nav a.on{background:none}
+@media(hover:hover) and (pointer:fine){nav a:hover svg{transform:scale(1.12)}}
+#dot{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--pink);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;--bar-unit:1.8px;--c:var(--lilac)}
+.pairs>div+div{--c:var(--pink)}.pairs p{font-size:14px;font-weight:500;color:var(--c)}
+.vbars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;height:230px}
+.vbars button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:.8125rem;color:var(--mute);min-width:0}
+.vbars b{font-size:15px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)}
+.vbars i{width:min(82%,104px);height:0;border-radius:12px 12px 4px 4px;background:var(--c);opacity:.4;transition:height 1s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.vbars [aria-pressed=true]{color:#fff}.vbars [aria-pressed=true] i{opacity:1;box-shadow:0 0 22px color-mix(in srgb,var(--c) 45%,transparent)}.in .vbars i{height:calc(var(--h)*var(--bar-unit))}
+h3{font-size:16px;font-weight:500;letter-spacing:-.015em;margin:22px 0 8px}
+.hbar{display:grid;grid-template-columns:115px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:.875rem;margin:10px 0}.hbar div{height:14px;background:var(--well);border-radius:9px}
+.hbar i,.mini i{display:block;height:100%;width:0;border-radius:9px;background:var(--c,var(--lilac));transition:width 1.1s cubic-bezier(.2,.8,.2,1)}.in .hbar i,.in .mini i{width:var(--w)}
+.mini{height:6px;background:#333;border-radius:9px;margin-top:8px}
+.fr{display:grid;grid-template-columns:125px minmax(0,1fr) 34px;gap:10px;align-items:center;margin:10px 0;font-size:.875rem}.fr small{display:block;font-size:.8125rem}.fr div{position:relative;height:44px}
+.fr i,.fr em{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);border-radius:10px;width:0;transition:width .8s cubic-bezier(.2,.8,.2,1),background-color .4s}
+.fr i{background:var(--c)}.fr em{border:1px dashed #777}.in .fr i{width:var(--w)}.in .fr em{width:var(--g)}.fr>b{font-size:19px;text-align:right}
+@property --q{syntax:"<number>";inherits:false;initial-value:0}
+.ring{background:radial-gradient(var(--shell) 58%,transparent 60%),conic-gradient(var(--c,var(--pink)) calc(var(--q)*1%),#333 0);transition:--q 1.4s ease}.in .ring{--q:var(--p)}
+.js .card.in,.js aside>div.in{animation:appear .5s ease-out}
+@keyframes appear{from{opacity:.82}}
+.cta{transition:transform .3s,box-shadow .3s}
+#show2[aria-expanded="true"]{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);background:var(--well);color:var(--pink)}
+#show2[aria-expanded="true"] .recommendation-label,.collapse-icon{display:none}
+#show2[aria-expanded="true"] .collapse-icon{display:block;width:9px;height:9px;border-top:2px solid currentColor;border-left:2px solid currentColor;transform:translateY(2px) rotate(45deg)}
+@media(hover:hover) and (pointer:fine){
+  .cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px #ffc4f650}
+  #show2[aria-expanded="true"]:hover{border-color:var(--pink);box-shadow:none}
+  .vbars button[aria-pressed="false"]:hover i{opacity:.65}
+}
+.tabs button{transition:color .3s,border-color .3s}
+#answer:not([hidden])>*{animation:up .6s both}#answer>:nth-child(2){animation-delay:.12s}#answer>:nth-child(3){animation-delay:.24s}#answer>:nth-child(4){animation-delay:.36s}#answer>:nth-child(n+5){animation-delay:.48s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@media(max-width:1100px){nav{grid-row:1/span 2}.app{grid-template-columns:72px minmax(0,1fr)}aside{grid-column:2;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:20px}}
+@media(max-width:700px),(max-height:460px),(orientation:landscape) and (max-width:980px) and (pointer:coarse){
+:root{--safe-top:env(safe-area-inset-top,0px);--safe-right:env(safe-area-inset-right,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px);--dock-label-size:clamp(.65rem,2.8vw,.75rem);--dock-space:calc(max(76px,46px + 2.4 * var(--dock-label-size)) + var(--safe-bottom));scroll-padding-bottom:var(--dock-space)}
+body{padding:0 0 76px;padding:var(--safe-top) var(--safe-right) var(--dock-space) var(--safe-left)}
+.app{display:block;border-radius:0;padding:12px 8px}
+nav{position:fixed;height:auto;top:auto;bottom:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:var(--shell);border-top:1px solid var(--line);padding:5px 6px;padding:5px max(6px,var(--safe-right)) calc(5px + var(--safe-bottom)) max(6px,var(--safe-left));margin-inline-end:0}
+nav a{display:flex;flex-direction:column;justify-content:center;gap:2px;width:auto;height:auto;min-height:56px;border-radius:10px;color:var(--mute)}
+nav a::after{content:attr(aria-label);max-width:100%;overflow-wrap:anywhere;font-size:var(--dock-label-size);line-height:1.2;text-align:center}
+nav svg{width:32px;height:32px;padding:6px;border-radius:50%}nav a.on{color:var(--text)}nav a.on svg{background:var(--pink);color:#111}
+nav .logo,nav #dot{display:none}
+aside{margin-top:12px}
+}
+@media(max-width:700px){
+header{padding-inline:8px}
+.well{padding:8px;gap:10px;border-radius:18px}.card{padding:14px}.kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(7.5rem,calc(50% - 6px))),1fr))}.step{grid-template-columns:1fr;gap:8px}.step .pill{justify-self:start}aside{padding:8px}.cta{width:100%}
+.staff-calculation{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(7rem,calc(50% - 4px))),1fr));gap:8px}.staff-calculation>div:first-child{grid-column:1/-1}}
+@media(max-width:520px){
+.pairs{grid-template-columns:minmax(0,1fr);gap:16px;--bar-unit:1.08px}.vbars{height:154px}.vbars i{width:min(84%,80px)}
+.tabs{gap:4px 8px}.tabs button{font-size:.875rem;padding-inline:6px}
+.hbar,.fr{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+.hbar>div,.fr>div{grid-column:1/-1;grid-row:2}.hbar>b,.fr>b{grid-column:2;grid-row:1;text-align:right}
+.fr>div{height:30px}.fr small{display:inline;margin-inline-start:6px}
+}
+@media(hover:none),(pointer:coarse){
+  html{scroll-behavior:auto}
+  button,nav a,.skip-link,#c3{-webkit-tap-highlight-color:transparent}
+  button,nav a,.skip-link{touch-action:manipulation}
+  .cta:active,nav a:active,.tabs button:active,.vbars button:active{opacity:.75}
+  .js .card.in,.js aside>div.in,#answer:not([hidden])>*,.draw path.l{animation:none}
+  .vbars i,.hbar i,.mini i,.fr i,.fr em,.ring{transition:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<a class="skip-link" href="#main">К основному содержанию</a>
+<div class="app">
+<nav aria-label="Разделы">
+<span id="dot"></span><div class="logo"><b>N</b>NovaSkill</div>
+<a href="#top" class="on" aria-current="location" title="Обзор" aria-label="Обзор"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg></a>
+<a href="#dyn" title="Динамика" aria-label="Динамика"><svg viewBox="0 0 24 24"><path d="M3 17c4 0 4-9 8-9s3 6 6 6 3-7 4-8"/></svg></a>
+<a href="#fun" title="Воронка" aria-label="Воронка"><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v7l-4 2v-9z"/></svg></a>
+<a href="#team" title="Штат" aria-label="Штат"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-9 14-9 14 0M17 4a4 4 0 010 8M22 21c0-4-2-6-4-6"/></svg></a>
+<a href="#decision" title="Решение" aria-label="Решение"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></a>
+</nav>
+<main id="main" tabindex="-1">
+<header id="top" tabindex="-1"><div><h1>Начать с пилота своей вечерней команды</h1><p>Вечером приходит 64% контактов, а медиана первого касания — <span>8 ч 40 мин.</span> NovaSkill, <span>июнь–август 2026.</span></p></div><button class="cta" id="show" type="button" aria-controls="answer">Показать рекомендацию</button></header>
+<div class="well">
+<div class="kpis">
+<div class="card kpi"><i>↗</i><b id="k0"></b><span>тёплых контактов в день</span><small id="g0"></small></div>
+<div class="card kpi" style="--c:var(--lilac)"><i>★</i><b id="k1"></b><span>горячих заявок в день</span><small id="g1"></small></div>
+<div class="card kpi" style="--c:var(--peach)"><i>☾</i><b>64%</b><span>контактов вечером</span><small>с 18:30 до 22:30</small><div class="mini" style="--w:64%;--c:var(--peach)"><i></i></div></div>
+<div class="card kpi" style="--c:var(--green)"><i>✓</i><b class="range"></b><span>человек в штате</span><small>обычная нагрузка, база и резерв</small></div></div>
+
+<section class="card" id="dyn" tabindex="-1"><div class="head"><h2>Динамика потока</h2><div class="tabs" id="months" role="group" aria-label="Период"><button>Июнь</button><button>Июль</button><button>Август</button></div></div>
+<div class="pairs" id="c1"></div>
+<p class="note">У двух графиков разные шкалы.</p>
+<p class="note" id="ratio" aria-live="polite"></p><p class="note">За три месяца тёплый поток вырос в 1,9 раза.</p>
+<h3>Что происходит в дни запуска, контактов в день</h3><div class="hbar"><span>Обычный (август)</span><div><i style="--w:25.5%;--c:var(--lilac)"></i></div><b>176</b></div><div class="hbar"><span>Средний запуск</span><div><i style="--w:60.9%;--c:var(--pink)"></i></div><b>420</b></div><div class="hbar"><span>Пик запуска</span><div><i style="--w:100.0%;--c:var(--peach)"></i></div><b>690</b></div><p class="note">Пиковая нагрузка обычно длится 2 дня, горячих заявок — до 86 в день.</p></section>
+
+<section class="card" id="fun" tabindex="-1"><div class="head"><h2>Воронка, из 100</h2><div class="tabs" id="ftabs" role="group" aria-label="Тип обращений"><button>Тёплые контакты</button><button>Горячие заявки</button></div></div>
+<div id="c2"></div>
+<p class="note">Горячая заявка доходит до полной оплаты (за 14 дней) примерно в 6 раз чаще тёплого контакта. Пунктирный контур показывает второй поток для сравнения.</p></section>
+
+<section class="card" id="team" tabindex="-1"><div class="head"><h2>Загрузка команды</h2><span class="pill" id="status" aria-live="polite"></span></div>
+<label for="mg">Менеджеров в смене: <b id="count" aria-hidden="true"></b></label><input id="mg" type="range" min="4" max="14" value="7" aria-describedby="load">
+<p id="load"></p><div class="chart" id="c3"></div>
+<p class="chart-norm note" id="chart-norm"></p>
+<div class="shift-calculation">
+  <div>
+    <p class="note">Минимум для обычного дня</p>
+    <p class="shift-formula" id="shift-formula"></p>
+  </div>
+  <p class="shift-minimum"><b id="shift-minimum"></b><span>менеджеров в смене</span></p>
+</div>
+<div class="head" style="margin-top:20px"><h2>Необходимый штат</h2><div class="tabs" id="shifts" role="group" aria-label="График работы"><button>График 5/2</button><button>6 смен в неделю</button></div></div>
+<div class="staff-calculation">
+  <div>
+    <p>Покрытие недели</p>
+    <p class="staff-result"><b id="weekly-shifts"></b> смен</p>
+    <p class="note" id="weekly-formula"></p>
+  </div>
+  <div>
+    <p>Базовый штат</p>
+    <p class="staff-result"><b id="base"></b> чел.</p>
+    <p class="note" id="base-formula" aria-live="polite"></p>
+  </div>
+  <div class="staff-with-reserve">
+    <p>С резервом</p>
+    <p class="staff-result"><b id="res"></b> чел.</p>
+    <p class="note" id="reserve-formula" aria-live="polite"></p>
+  </div>
+</div>
+<p class="note">Дробные результаты округляем вверх.</p>
+<div class="staff-conditions note">
+  <p><b>Отпуска и болезни.</b> Закладываем 20% резерва для обычной нагрузки.</p>
+  <p><b>Дни запусков.</b> При пике до 690 контактов в день усиление рассчитываем отдельно.</p>
+</div></section>
+
+<section class="card" id="decision" tabindex="-1" aria-labelledby="decision-title"><div class="row"><h2 id="decision-title">Итоговое решение</h2>
+<button class="cta" id="show2" type="button" aria-controls="answer" aria-expanded="false">
+  <span class="recommendation-label">Показать рекомендацию</span>
+  <span class="collapse-icon" aria-hidden="true"></span>
+</button></div>
+<div id="answer" hidden>
+<p>Проверить работу своей команды с 18:30 до 22:30, когда приходит 64% контактов. У подрядчика уже в среднем 9,2 менеджера в смене при расчётном минимуме 7 на обычный день, а медиана первого касания — 8 ч 40 мин. Пилот покажет, помогают ли вечернее покрытие и приоритет горячих заявок отвечать быстрее, сохраняя долю оплат.</p>
+<div class="step"><span class="pill" style="--c:var(--green)">Недели 1–4</span>Собрать команду для пилота, назначить руководителя и настроить приоритет горячих заявок.</div>
+<div class="step"><span class="pill" style="--c:var(--pink)">Недели 5–10</span>Разделить вечерний поток на сопоставимые группы для своей команды и подрядчика. Сравнить скорость ответа и долю оплат отдельно по тёплым контактам и горячим заявкам.</div>
+<div class="step"><span class="pill" style="--c:var(--peach)">После пилота</span>Передать основной поток своей команде, если она достигнет целей по скорости ответа и оплатам. Подрядчика оставить на пики запусков.</div>
+<p>Цель пилота — отвечать за 15 минут минимум на 50% обращений. Текущий показатель — 6%. Доля полных оплат за 14 дней должна быть не ниже 7% по тёплым контактам и 43% по горячим заявкам.</p>
+<p class="note">После расширения на обычную неделю потребуется <b id="sum"></b>.</p></div></section>
+<p class="note">Все цифры условные, из тестового задания.</p>
+</div></main>
+<aside>
+<div class="box">Медиана первого касания<br><b>8 ч 40 мин</b></div>
+<div><h2>Скорость обработки</h2>
+<div class="msg"><i class="ring" style="--p:6"></i><span><b>6%</b>получают ответ за 15 минут</span></div>
+<div class="msg"><i class="ring" style="--p:34;--c:var(--lilac)"></i><span><b>34%</b>получают ответ за 3 рабочих часа</span></div>
+<div class="msg"><i class="ring" style="--p:65;--c:var(--peach)"></i><span><b>65%</b>сообщений сначала видит только автоматика, человек позже или никогда</span></div></div>
+<div><h2>Подрядчик сейчас</h2><dl><dt>Менеджеров в штате</dt><dd>12</dd><dt>В смене в среднем</dt><dd>9,2</dd><dt>Попыток звонка в день*</dt><dd>96</dd><dt>Сообщений в день*</dt><dd>118</dd><dt>Телефон с гудками*</dt><dd>128 мин</dd><dt>Активность*</dt><dd>6,2 ч</dd></dl><small>* на одного менеджера</small></div>
+</aside></div>
+<script>
+const $=s=>document.querySelector(s), num=v=>v.toLocaleString('ru-RU',{maximumFractionDigits:1});
+const M=[[92,9],[127,14],[176,18]], F=[[100,64,18,7],[100,82,61,43]], MN=['Июнь','Июль','Август'];
+const DAILY_WORK_HOURS = 48;
+const HOURS_PER_MANAGER = 7;
+const DAYS_PER_WEEK = 7;
+const STAFF_RESERVE = 0.2;
+const MIN_MANAGERS_PER_SHIFT = Math.ceil(DAILY_WORK_HOURS / HOURS_PER_MANAGER);
+const PINK='#ffc4f6', LIL='#9192d6';
+let month=2, hot=0;
+const smooth=p=>p.reduce((d,b,i)=>{if(!i)return`M${b}`;const a=p[i-1],z=p[i-2]||a,c=p[i+1]||b;
+  return d+`C${a[0]+(b[0]-z[0])/6},${a[1]+(b[1]-z[1])/6} ${b[0]-(c[0]-a[0])/6},${b[1]-(c[1]-a[1])/6} ${b}`},'');
+function chart(id,o){
+  const el=$('#'+id), W=el.clientWidth, H=o.h||250, L=30, R=o.right?28:8, T=24, B=28, n=o.x.length;
+  const X=i=>L+18+i*(W-L-R-36)/(n-1), Y=(v,m)=>T+(H-T-B)*(1-v/m);
+  let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${o.label}">`;
+  s+=`<rect class="chart-plot" x="${X(0)}" y="${T}" width="${X(n-1)-X(0)}" height="${H-T-B}" fill="transparent"/>`;
+  for(let k=0;k<5;k++){const y=Y(k,4);s+=`<path d="M${L} ${y}H${W-R}" stroke="#262626"/><text x="0" y="${y+4}">${o.max*k/4}</text>`+(o.right?`<text x="${W}" y="${y+4}" text-anchor="end">${o.right*k/4}</text>`:'')}
+  const tickStep = W < 340 ? 2 : 1;
+  o.x.forEach((t,i)=>{if(i%tickStep===0)s+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle">${t}</text>`});
+  if(o.mark!=null)s+=`<path class="chart-guide" d="M${X(o.mark)} ${T}V${H-B}" stroke="#666" stroke-dasharray="3 4"/>`;
+  if(o.norm)s+=`<path d="M${L} ${Y(o.norm,o.max)}H${W-R}" stroke="${PINK}" stroke-dasharray="6 5"/>`;
+  o.s.forEach((q,j)=>{const p=q.v.map((v,i)=>[X(i),Y(v,q.max||o.max)]), d=smooth(p);
+    if(!q.dim)s+=`<linearGradient id="${id}${j}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${q.c}" stop-opacity=".3"/><stop offset="1" stop-color="${q.c}" stop-opacity="0"/></linearGradient><path d="${d}L${X(n-1)} ${H-B}L${X(0)} ${H-B}Z" fill="url(#${id}${j})"/>`;
+    s+=`<path class="l" pathLength="1" d="${d}" fill="none" stroke="${q.c}" stroke-width="2" opacity="${q.dim?.35:1}"/>`;
+    if(!q.dim)p.forEach(([x,y],i)=>{
+      const selected=i===o.mark;
+      if(q.only&&!selected)return;
+      if(selected){
+        s+=`<g class="chart-handle" transform="translate(${x} ${y})">
+          <circle r="22" fill="transparent"/>
+          <circle r="11" fill="${q.c}" opacity=".22"/>
+          <circle r="7" fill="${q.c}"/>
+          <text class="v" y="-14" text-anchor="middle" pointer-events="none">${num(q.v[i])}</text>
+        </g>`;
+      }else s+=`<circle cx="${x}" cy="${y}" r="4" fill="${q.c}"/><text class="v" x="${x}" y="${y+(q.below?20:-14)}" text-anchor="middle">${num(q.v[i])}</text>`;
+    })});
+  el.innerHTML=s+'</svg>';
+
+  const guide = el.querySelector('.chart-guide');
+  const handle = el.querySelector('.chart-handle');
+  const value = handle?.querySelector('text');
+  return index => {
+    const series = o.s[0];
+    const hours = series.v[index];
+    const x = X(index);
+    const y = Y(hours, series.max || o.max);
+    guide.setAttribute('d', `M${x} ${T}V${H-B}`);
+    handle.setAttribute('transform', `translate(${x} ${y})`);
+    value.textContent = num(hours);
+  };
+}
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const touchLayout=matchMedia('(hover: none), (pointer: coarse)');
+function count(el,to){const from=Number(el.textContent||to);cancelAnimationFrame(el.raf);if(reducedMotion.matches||touchLayout.matches||from===to){el.textContent=to;return}
+  const t0=performance.now(),step=t=>{const p=Math.max(0,Math.min((t-t0)/800,1));el.textContent=Math.round(from+(to-from)*(1-(1-p)**3));if(p<1)el.raf=requestAnimationFrame(step)};el.raf=requestAnimationFrame(step)}
+$('#c1').innerHTML=['Тёплые контакты','Горячие заявки'].map((t,k)=>`<div><p>${t}</p><div class="vbars">${M.map((m,i)=>`<button style="--h:${m[k]/M[2][k]*100}" data-i="${i}" aria-label="${t}, ${MN[i]}: ${m[k]}"><b>${m[k]}</b><i></i><span>${MN[i]}</span></button>`).join('')}</div></div>`).join('');
+$('#c2').innerHTML=['Обращения','Начали диалог','Заказ или деньги','Оплата за 14 дней'].map(t=>`<div class="fr"><span>${t}<small></small></span><div><em></em><i></i></div><b></b></div>`).join('');
+const managerSlider = $('#mg');
+const teamChart = $('#c3');
+const minManagers = Number(managerSlider.min);
+const maxManagers = Number(managerSlider.max);
+const ns = Array.from({length:maxManagers-minManagers+1}, (_,i)=>minManagers+i);
+const DRAG_THRESHOLD = 6;
+let chartGesture = null;
+let updateTeamPoint;
+function draw3() {
+  updateTeamPoint = chart('c3', {
+    label: 'Часы на менеджера в зависимости от числа людей в смене',
+    h: 200,
+    x: ns,
+    max: 12,
+    norm: HOURS_PER_MANAGER,
+    mark: managerSlider.valueAsNumber - minManagers,
+    s: [{v:ns.map(n=>Math.round(DAILY_WORK_HOURS/n*10)/10),c:LIL,only:1}]
+  });
+}
+const press=(id,n)=>document.querySelectorAll(id+' button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+const tabs=(id,fn)=>document.querySelectorAll(id+' button').forEach((b,i)=>b.onclick=()=>fn(i));
+function setMonth(n){month=n;press('#months',n);
+  document.querySelectorAll('.vbars button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===n));
+  [0,1].forEach(k=>{count($('#k'+k),M[n][k]);$('#g'+k).textContent=n?`+${Math.round((M[n][k]/M[n-1][k]-1)*100)}% к прошлому месяцу`:'начало наблюдения'});
+  $('#ratio').textContent=`${MN[n]}: одна горячая заявка на ${num(M[n][0]/M[n][1])} тёплого контакта.`}
+function setFunnel(n){hot=n;press('#ftabs',n);
+  document.querySelectorAll('.fr').forEach((r,i)=>{const v=F[n][i];r.style.setProperty('--w',v+'%');r.style.setProperty('--g',F[1-n][i]+'%');r.style.setProperty('--c',n?PINK:LIL);
+    r.querySelector('b').textContent=v;r.querySelector('small').textContent=i?Math.round(v/F[n][i-1]*100)+'% от предыдущего':'из 100'})}
+function team() {
+  const managers = managerSlider.valueAsNumber;
+  const hoursPerPerson = DAILY_WORK_HOURS / managers;
+  const load = Math.round(hoursPerPerson / HOURS_PER_MANAGER * 100);
+  const [color, status] = managers < MIN_MANAGERS_PER_SHIFT
+    ? ['--red', 'Дефицит']
+    : load > 80 ? ['--lilac', 'Баланс'] : ['--green', 'Резерв'];
+  $('#count').textContent = managers;
+  $('#status').textContent = status;
+  $('#status').style.setProperty('--c', `var(${color})`);
+  $('#load').textContent = `Загрузка ${load}%: ${num(hoursPerPerson)} ч на человека`;
+  updateTeamPoint(managers - minManagers);
+}
+
+function moveTeamPoint(clientX, grabOffset) {
+  const plot = teamChart.querySelector('.chart-plot').getBoundingClientRect();
+  const position = Math.max(0, Math.min(1, (clientX - grabOffset - plot.left) / plot.width));
+  const managers = minManagers + Math.round(position * (maxManagers - minManagers));
+  if (managers === managerSlider.valueAsNumber) return;
+  managerSlider.valueAsNumber = managers;
+  managerSlider.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+teamChart.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  const handle = event.target.closest('.chart-handle')?.getBoundingClientRect();
+  chartGesture = {
+    pointerId: event.pointerId,
+    startX: event.clientX,
+    startY: event.clientY,
+    offset: handle ? event.clientX - (handle.left + handle.width / 2) : 0,
+    dragging: event.pointerType !== 'touch'
+  };
+  teamChart.setPointerCapture?.(event.pointerId);
+  if (chartGesture.dragging) moveTeamPoint(event.clientX, chartGesture.offset);
+});
+teamChart.addEventListener('pointermove', event => {
+  const gesture = chartGesture;
+  if (!gesture || gesture.pointerId !== event.pointerId) return;
+  if (!gesture.dragging) {
+    const horizontal = Math.abs(event.clientX - gesture.startX);
+    const vertical = Math.abs(event.clientY - gesture.startY);
+    if (horizontal < DRAG_THRESHOLD || horizontal < vertical) return;
+    gesture.dragging = true;
+  }
+  moveTeamPoint(event.clientX, gesture.offset);
+});
+teamChart.addEventListener('pointerup', event => {
+  const gesture = chartGesture;
+  if (!gesture || gesture.pointerId !== event.pointerId) return;
+  const tapped = Math.hypot(event.clientX - gesture.startX, event.clientY - gesture.startY) < DRAG_THRESHOLD;
+  if (gesture.dragging || tapped) moveTeamPoint(event.clientX, gesture.offset);
+  chartGesture = null;
+});
+function cancelChartGesture(event) {
+  if (chartGesture?.pointerId === event.pointerId) chartGesture = null;
+}
+teamChart.addEventListener('pointercancel', cancelChartGesture);
+teamChart.addEventListener('lostpointercapture', cancelChartGesture);
+managerSlider.addEventListener('input', () => {
+  teamChart.classList.remove('draw');
+  team();
+});
+
+function shifts(schedule) {
+  const shiftsPerPerson = schedule === 0 ? 5 : 6;
+  const requiredShifts = MIN_MANAGERS_PER_SHIFT * DAYS_PER_WEEK;
+  const base = Math.ceil(requiredShifts / shiftsPerPerson);
+  const reserveMultiplier = 1 + STAFF_RESERVE;
+  const withReserve = Math.ceil(base * reserveMultiplier);
+
+  press('#shifts', schedule);
+  count($('#base'), base);
+  count($('#res'), withReserve);
+  $('.range').textContent = `${base}–${withReserve}`;
+  $('#weekly-shifts').textContent = requiredShifts;
+  $('#weekly-formula').textContent = `${MIN_MANAGERS_PER_SHIFT} менеджеров × ${DAYS_PER_WEEK} дней`;
+  $('#base-formula').textContent = `${requiredShifts} смен ÷ ${shiftsPerPerson}`;
+  $('#reserve-formula').textContent = `${base} × ${num(reserveMultiplier)}`;
+  $('#sum').textContent = `${base} менеджеров в базе и ${withReserve} с резервом`;
+}
+tabs('#months',setMonth);document.querySelectorAll('.vbars button').forEach(b=>b.onclick=()=>setMonth(+b.dataset.i));tabs('#ftabs',setFunnel);tabs('#shifts',shifts);
+const recommendation = $('#answer');
+const recommendationToggle = $('#show2');
+const decision = $('#decision');
+function setRecommendation(expanded) {
+  recommendation.hidden = !expanded;
+  recommendationToggle.setAttribute('aria-expanded', String(expanded));
+  recommendationToggle.setAttribute('aria-label', expanded ? 'Свернуть рекомендацию' : 'Показать рекомендацию');
+}
+$('#show').addEventListener('click', () => {
+  setRecommendation(true);
+  decision.focus({preventScroll: true});
+  decision.scrollIntoView();
+});
+recommendationToggle.addEventListener('click', () => setRecommendation(recommendation.hidden));
+$('#chart-norm').textContent = `Норма на менеджера — ${HOURS_PER_MANAGER} ч`;
+$('#shift-formula').textContent =
+  `${DAILY_WORK_HOURS} ч ÷ ${HOURS_PER_MANAGER} ч на менеджера ≈ ${num(DAILY_WORK_HOURS / HOURS_PER_MANAGER)}`;
+$('#shift-minimum').textContent = MIN_MANAGERS_PER_SHIFT;
+draw3();setMonth(2);setFunnel(0);team();shifts(0);
+const links=[...document.querySelectorAll('nav a')];
+const navDot = $('#dot');
+let currentLink = links[0];
+function positionNavDot() {
+  if (navDot.offsetWidth) {
+    navDot.style.transform = `translate(${currentLink.offsetLeft}px,${currentLink.offsetTop}px)`;
+  }
+}
+function spy() {
+  let activeLink = links[0];
+  if (scrollY > 0) {
+    const readingLine = Math.min(innerHeight * .25, 96);
+    for (const link of links) {
+      if ($(link.hash).getBoundingClientRect().top <= readingLine) activeLink = link;
+    }
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) activeLink = links[links.length - 1];
+    const focusedLink = links.find(link => $(link.hash) === document.activeElement);
+    if (focusedLink) {
+      const top = document.activeElement.getBoundingClientRect().top;
+      if (top >= -1 && top < innerHeight * .65) activeLink = focusedLink;
+    }
+  }
+  if (activeLink !== currentLink) {
+    currentLink.classList.remove('on');
+    currentLink.removeAttribute('aria-current');
+    activeLink.classList.add('on');
+    activeLink.setAttribute('aria-current', 'location');
+    currentLink = activeLink;
+    positionNavDot();
+  }
+}
+let scrollFrame = 0;
+function scheduleSpy() {
+  if (scrollFrame) return;
+  scrollFrame = requestAnimationFrame(() => {
+    scrollFrame = 0;
+    spy();
+  });
+}
+let chartWidth = teamChart.clientWidth;
+function updateViewport() {
+  const width = teamChart.clientWidth;
+  if (width !== chartWidth) {
+    chartWidth = width;
+    draw3();
+  }
+  positionNavDot();
+  scheduleSpy();
+}
+addEventListener('scroll', scheduleSpy, {passive: true});
+addEventListener('resize', updateViewport, {passive: true});
+addEventListener('pageshow', updateViewport);
+positionNavDot();
+spy();
+const blocks=document.querySelectorAll('.card,aside>div');
+if(!touchLayout.matches&&'IntersectionObserver' in window){document.documentElement.classList.add('js');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io.unobserve(t);
+    if(t.id==='team'){teamChart.classList.add('draw');setTimeout(()=>teamChart.classList.remove('draw'),1400)}}),{threshold:.08});
+  blocks.forEach(b=>io.observe(b));
+}else blocks.forEach(b=>b.classList.add('in'));
+</script></body></html>
